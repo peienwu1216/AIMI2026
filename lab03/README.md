@@ -16,14 +16,24 @@ normal, bacteria and virus, which is less noisy than the 46-image COVID-19 class
 | ResNet18, best recipe change (512 px) | ImageNet-1k | 512 | 0.8326 | 0.8138 |
 | DINOv2 ViT-B/14, frozen + logistic regression | natural images (LVD-142M) | 518 | 0.8454 | 0.8179 |
 | RAD-DINO ViT-B/14, frozen + logistic regression | chest X-rays (882k) | 518 | 0.8578 | 0.8474 |
+| RAD-DINO ViT-B/14, fine-tuned | chest X-rays (882k) | 224 | 0.8587 | 0.8563 |
 | RAD-DINO ViT-B/14, fine-tuned | chest X-rays (882k) | 518 | 0.8645 | 0.8548 |
-| Greedy ensemble (members chosen without the scored fold) | | | 0.8755 | 0.8618 |
+| Final system: greedy ensemble + prior-matched assignment (members chosen without the scored fold) | | | 0.8775 | 0.8627 |
 
-- Fifteen single-factor changes of the ResNet18 recipe (aspect-ratio handling, histogram equalization,
-  CLAHE, resolution, augmentation, class weights, label smoothing, focal loss, balanced sampling) all
-  stay within run-to-run noise (6 seeds, SD 0.0045). Training from scratch is the one clear drop (−0.068).
-- Chest-X-ray pretraining is the largest effect: with the same ViT-B/14 and the same starting point,
-  RAD-DINO beats natural-image DINOv2 by +0.029 3-class F1 [0.019, 0.040] as a frozen feature extractor.
+- Seventeen single-factor changes of the ResNet18 preprocessing, augmentation and loss (aspect-ratio handling,
+  histogram equalization, CLAHE, resolution, augmentation strength, class weights, label smoothing, focal loss,
+  balanced sampling) all stay within run-to-run noise (6 seeds, SD 0.0045 macro-F1 and 0.0022 3-class F1).
+  Two changes fall outside it, both drops: a short training budget (6 epochs, or backbone LR 1e-4: 3-class F1
+  −0.013 and −0.014, z ≈ −3) and training from scratch (macro-F1 −0.068).
+- Chest-X-ray pretraining is the largest effect: with the same ViT-B/14 (86.3M parameters) and the same
+  starting point, RAD-DINO beats natural-image DINOv2 by +0.029 3-class F1 [0.019, 0.040] as a frozen
+  feature extractor.
+- The final ensemble (RAD-DINO fine-tuned at 518 and 224 px, frozen DINOv2 + logistic regression) is +0.013
+  macro-F1 above the best single model, but the 95% CI [−0.005, +0.032] includes 0; its 3-class F1 gain is
+  +0.011 [+0.004, +0.018]. An unselected average of all six candidates with the same post-processing also
+  scores 0.8775, so the gain comes from model diversity rather than member selection.
+- Queued runs not listed here (DINOv2 fine-tuning, ResNet50, DenseNet121, ConvNeXt-S, 24 epochs, backbone LR 5e-4)
+  could not be retrieved before the report deadline because the shared workstation became unreachable.
 - The leaderboard was closed when the final system was built. The only scored submission is the
   Phase-1 pilot (late submission, macro-F1 0.79376).
 
