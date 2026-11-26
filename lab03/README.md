@@ -32,8 +32,6 @@ normal, bacteria and virus, which is less noisy than the 46-image COVID-19 class
   macro-F1 above the best single model, but the 95% CI [−0.005, +0.032] includes 0; its 3-class F1 gain is
   +0.011 [+0.004, +0.018]. An unselected average of all six candidates with the same post-processing also
   scores 0.8775, so the gain comes from model diversity rather than member selection.
-- Queued runs not listed here (DINOv2 fine-tuning, ResNet50, DenseNet121, ConvNeXt-S, 24 epochs, backbone LR 5e-4)
-  could not be retrieved before the report deadline because the shared workstation became unreachable.
 - The leaderboard was closed when the final system was built. The only scored submission is the
   Phase-1 pilot (late submission, macro-F1 0.79376).
 
