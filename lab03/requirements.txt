@@ -1,0 +1,14 @@
+# Verified local environment: Python 3.11.15, torch 2.14.1, torchvision 0.29.1.
+# Install torch/torchvision as a matched pair for your CPU/CUDA platform.
+torch>=2.5,<3
+torchvision>=0.20,<1
+numpy>=1.26,<3
+Pillow>=10,<14
+# Phase 2 (5-fold experiments, ensembles, analysis)
+timm>=1.0
+huggingface_hub>=0.23
+safetensors>=0.4
+scikit-learn>=1.4
+scipy>=1.11
+matplotlib>=3.8
+opencv-python-headless>=4.8  # CLAHE only

@@ -1,0 +1,11 @@
+.venv
+data/
+__pycache__/
+.pytest_cache/
+results/
+submissions/
+*.pt
+*.pth
+.DS_Store
+logs/
+*.remote.log

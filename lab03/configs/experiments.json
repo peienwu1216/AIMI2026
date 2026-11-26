@@ -1,0 +1,27 @@
+{
+  "seeds": [42],
+  "defaults": {
+    "model": "resnet18",
+    "pretrained": true,
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 30,
+    "patience": 8,
+    "lr": 0.001,
+    "backbone_lr_factor": 0.1,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.0,
+    "class_weight_power": 0.5,
+    "augmentation": "none",
+    "balance": "none",
+    "equalize": false
+  },
+  "experiments": [
+    {"name": "baseline", "overrides": {}},
+    {"name": "augmentation", "overrides": {"augmentation": "light"}},
+    {"name": "weighted_ce", "overrides": {"augmentation": "light", "balance": "weighted_ce"}},
+    {"name": "sampler", "overrides": {"augmentation": "light", "balance": "sampler"}},
+    {"name": "equalize", "overrides": {"augmentation": "light", "balance": "weighted_ce", "equalize": true}},
+    {"name": "resnet50", "overrides": {"model": "resnet50", "augmentation": "light", "balance": "weighted_ce"}}
+  ]
+}

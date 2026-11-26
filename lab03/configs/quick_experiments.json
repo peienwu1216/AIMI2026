@@ -1,0 +1,23 @@
+{
+  "seeds": [42],
+  "defaults": {
+    "model": "resnet18",
+    "pretrained": true,
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 5,
+    "patience": 0,
+    "lr": 0.001,
+    "backbone_lr_factor": 0.1,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.0,
+    "class_weight_power": 0.5,
+    "augmentation": "light",
+    "balance": "none",
+    "equalize": false
+  },
+  "experiments": [
+    {"name": "quick-augmentation-e5", "overrides": {}},
+    {"name": "quick-weighted-ce-e5", "overrides": {"balance": "weighted_ce"}}
+  ]
+}
